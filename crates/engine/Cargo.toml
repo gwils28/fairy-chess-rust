@@ -1,0 +1,13 @@
+[package]
+name = "fairy-engine"
+description = "Rules engine for chess and fairy chess: Betza moves, effects, boards of any size"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"

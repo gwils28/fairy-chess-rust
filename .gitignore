@@ -1,0 +1,8 @@
+target/
+node_modules/
+web/dist/
+web/src/wasm/
+.env
+.env.*
+*.log
+.claude/settings.local.json
