@@ -160,7 +160,11 @@ pub fn parse(input: &str) -> Result<Vec<MoveRule>, BetzaError> {
             i += 1;
         }
         if i > start {
-            let n: u32 = chars[start..i].iter().collect::<String>().parse().unwrap_or(u32::MAX);
+            let n: u32 = chars[start..i]
+                .iter()
+                .collect::<String>()
+                .parse()
+                .unwrap_or(u32::MAX);
             if n > 15 {
                 return Err(BetzaError::RangeTooLarge(n));
             }

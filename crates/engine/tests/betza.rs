@@ -9,7 +9,10 @@ fn vectors(rules: &[MoveRule]) -> BTreeSet<(i8, i8)> {
 fn wazir_is_four_orthogonal_steps() {
     let rules = parse("W").unwrap();
     assert_eq!(rules.len(), 1);
-    assert_eq!(vectors(&rules), BTreeSet::from([(0, 1), (0, -1), (1, 0), (-1, 0)]));
+    assert_eq!(
+        vectors(&rules),
+        BTreeSet::from([(0, 1), (0, -1), (1, 0), (-1, 0)])
+    );
     assert_eq!(rules[0].range, 1);
     assert!(rules[0].can_move && rules[0].can_capture);
 }
