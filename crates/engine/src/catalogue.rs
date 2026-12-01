@@ -53,8 +53,8 @@ pub fn all() -> Vec<PieceDef> {
         ),
         describe(PieceDef::new('Z', "Zebra", "Z", 250), "Leaps (2,3)."),
         describe(
-            PieceDef::new('G', "Giraffe", "D", 150),
-            "Dabbaba: leaps two squares orthogonally.",
+            PieceDef::new('G', "Dabbaba", "D", 150),
+            "Leaps exactly two squares orthogonally.",
         ),
         describe(
             PieceDef::new('E', "Elephant", "FA", 300),

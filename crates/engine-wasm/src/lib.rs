@@ -12,7 +12,9 @@ use wasm_bindgen::prelude::*;
 fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
     // Plain objects rather than Maps, so the UI can read fields directly.
     let serializer = serde_wasm_bindgen::Serializer::json_compatible();
-    value.serialize(&serializer).map_err(|e| JsError::new(&e.to_string()))
+    value
+        .serialize(&serializer)
+        .map_err(|e| JsError::new(&e.to_string()))
 }
 
 fn from_js<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T, JsError> {
@@ -47,7 +49,9 @@ impl Game {
     #[wasm_bindgen(constructor)]
     pub fn new(variant: JsValue) -> Result<Game, JsError> {
         let variant: Variant = from_js(variant)?;
-        Session::new(&variant).map(Game).map_err(|e| JsError::new(&e.to_string()))
+        Session::new(&variant)
+            .map(Game)
+            .map_err(|e| JsError::new(&e.to_string()))
     }
 
     pub fn view(&self) -> Result<JsValue, JsError> {

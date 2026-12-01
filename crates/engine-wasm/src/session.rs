@@ -34,7 +34,11 @@ impl Session {
     pub fn new(variant: &Variant) -> Result<Self, RulesError> {
         let rules = Rules::new(variant)?;
         let start = rules.initial_position()?;
-        Ok(Self { rules, history: vec![start], moves: Vec::new() })
+        Ok(Self {
+            rules,
+            history: vec![start],
+            moves: Vec::new(),
+        })
     }
 
     fn position(&self) -> &Position {
@@ -65,7 +69,11 @@ impl Session {
 
     pub fn legal_moves(&self) -> Vec<String> {
         let pos = self.position();
-        self.rules.legal_moves(pos).iter().map(|m| self.rules.move_to_string(m)).collect()
+        self.rules
+            .legal_moves(pos)
+            .iter()
+            .map(|m| self.rules.move_to_string(m))
+            .collect()
     }
 
     pub fn play(&mut self, text: &str) -> Result<(), RulesError> {
