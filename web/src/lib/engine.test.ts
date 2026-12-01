@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { Game, builtinVariants, catalogue, diagram, initSync } from "../wasm/fairy_engine_wasm.js";
-import { pieceLabels } from "./i18n";
+import { pieceDescriptions, pieceLabels } from "./i18n";
 import { buildCustomVariant } from "./setup";
 import type { BoardView, PieceDef, Variant } from "./types";
 
@@ -27,6 +27,7 @@ describe("engine via wasm", () => {
   it("every catalogue piece has a French name and a diagram", () => {
     for (const p of catalogue() as PieceDef[]) {
       expect(Object.keys(pieceLabels.fr), p.name).toContain(p.name);
+      expect(Object.keys(pieceDescriptions.fr), p.name).toContain(p.name);
       expect((diagram(p, 3) as unknown[]).length, p.name).toBeGreaterThan(0);
     }
   });

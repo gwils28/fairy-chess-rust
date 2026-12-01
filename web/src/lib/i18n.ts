@@ -162,3 +162,37 @@ export const pieceLabels: Record<Lang, Record<string, string>> = {
 export function pieceName(lang: Lang, name: string): string {
   return pieceLabels[lang][name] ?? name;
 }
+
+/** French descriptions of the catalogue pieces; English uses the engine text. */
+export const pieceDescriptions: Record<Lang, Record<string, string>> = {
+  fr: {
+    King: "Classique. Avance d'une case dans toutes les directions.",
+    Queen: "Classique. Tour plus fou.",
+    Rook: "Classique. Glisse en ligne droite.",
+    Bishop: "Classique. Glisse en diagonale.",
+    Knight: "Classique. Saute en (1,2).",
+    Pawn: "Classique. Avance tout droit, prend en diagonale, se promeut.",
+    Archbishop: "Capablanca. Fou plus cavalier.",
+    Chancellor: "Capablanca. Tour plus cavalier.",
+    Amazon: "Dame plus cavalier, la plus forte des pièces composées classiques.",
+    Camel: "Saute en (1,3), reste sur sa couleur.",
+    Zebra: "Saute en (2,3).",
+    Dabbaba: "Saute exactement de deux cases en ligne droite.",
+    Elephant: "À la manière du shatranj : un ou deux pas en diagonale, en sautant.",
+    Nightrider: "Enchaîne les sauts de cavalier en ligne droite.",
+    Grasshopper: "Saute par-dessus la première pièce sur une ligne de dame et atterrit juste derrière.",
+    Cannon: "Xiangqi. Se déplace comme une tour, prend en sautant par-dessus un écran.",
+    Wildebeest: "Cavalier plus chameau.",
+    Ferz: "Un pas en diagonale.",
+    Wazir: "Un pas en ligne droite.",
+    Mann: "Un roi non royal.",
+    "Xiangqi Horse": "Cavalier qui peut être bloqué sur son premier pas orthogonal.",
+    Bomber: "Chimère. Une tour qui explose en capturant, emportant toutes les pièces non royales adjacentes.",
+    Medusa: "Chimère. Se déplace comme un roi ; les pièces ennemies adjacentes sont pétrifiées.",
+  },
+  en: {},
+};
+
+export function pieceDescription(lang: Lang, name: string, fallback: string): string {
+  return pieceDescriptions[lang][name] ?? fallback;
+}

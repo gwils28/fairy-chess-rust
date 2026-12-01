@@ -33,6 +33,7 @@ export interface CellView {
   symbol: string;
   color: Color;
   name: string;
+  royal: boolean;
 }
 
 export type Status = { kind: "ongoing" } | { kind: "checkmate"; winner: Color } | { kind: "stalemate" };

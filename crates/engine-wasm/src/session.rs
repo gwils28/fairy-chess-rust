@@ -10,6 +10,7 @@ pub struct CellView {
     pub symbol: char,
     pub color: Color,
     pub name: String,
+    pub royal: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -62,6 +63,7 @@ impl Session {
                     symbol: self.rules.def(p).symbol,
                     color: p.color,
                     name: self.rules.def(p).name.clone(),
+                    royal: self.rules.def(p).royal,
                 })
                 .collect(),
         }

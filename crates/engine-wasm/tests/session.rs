@@ -8,7 +8,8 @@ fn new_game_shows_the_initial_board() {
     assert_eq!((view.width, view.height), (8, 8));
     assert_eq!(view.cells.len(), 32);
     let e1 = view.cells.iter().find(|c| c.square == "e1").unwrap();
-    assert_eq!((e1.symbol, e1.name.as_str()), ('K', "King"));
+    assert_eq!((e1.symbol, e1.name.as_str(), e1.royal), ('K', "King", true));
+    assert!(!view.cells.iter().find(|c| c.square == "d1").unwrap().royal);
     assert_eq!(view.status, Status::Ongoing);
     assert_eq!(s.legal_moves().len(), 20);
 }
