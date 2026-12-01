@@ -1,0 +1,15 @@
+[package]
+name = "fairy-engine-wasm"
+description = "WebAssembly bindings of the fairy chess engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fairy-engine = { path = "../engine" }
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+wasm-bindgen = "0.2"
