@@ -3,6 +3,7 @@
 
 pub mod betza;
 pub mod catalogue;
+pub mod diagram;
 mod movegen;
 mod piece;
 mod position;
