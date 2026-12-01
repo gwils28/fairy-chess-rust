@@ -8,6 +8,7 @@ mod movegen;
 mod piece;
 mod position;
 mod rules;
+pub mod search;
 mod square;
 mod variant;
 
