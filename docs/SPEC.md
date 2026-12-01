@@ -71,3 +71,11 @@ For a move vector `(dx, dy)` seen from White (`dy > 0` is forward):
   and vertical (narrow), `fs` = forward and sideways (wide).
 - Several letters or pairs are a union: `fbW` = `vW`.
 - Black pieces use the mirrored vectors.
+
+## Roadmap
+
+- v0.2: 50-move rule, threefold repetition, computer search in a Web Worker,
+  a positional evaluation, end-to-end tests with Playwright.
+- v0.3: more effects (teleport, shield, contagion), editable setups (drag pieces
+  onto the board), import/export of variants as JSON.
+- v1.0: Axum server reusing `fairy-engine` for online games.
