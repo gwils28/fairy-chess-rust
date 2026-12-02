@@ -73,7 +73,6 @@
         >
           {#if piece}
             <PieceIcon
-              symbol={piece.symbol}
               color={piece.color}
               name={piece.name}
               effects={defs.get(piece.symbol.toLowerCase())?.effects}
@@ -95,7 +94,7 @@
       {#each pending.options as option (option)}
         {@const def = defs.get(option)}
         <button class="promo" onclick={() => promote(option)} title={def ? pn(def.name) : option}>
-          <PieceIcon symbol={option} color={view.side} name={def?.name ?? option} />
+          <PieceIcon color={view.side} name={def?.name ?? option} />
         </button>
       {/each}
     </div>

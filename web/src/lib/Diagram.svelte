@@ -15,7 +15,7 @@
   {#each coords as { dx, dy } (`${dx},${dy}`)}
     <div class="cell {kinds.get(`${dx},${dy}`) ?? ''}" class:light={(dx + dy) % 2 === 0}>
       {#if dx === 0 && dy === 0}
-        <PieceIcon symbol={piece.symbol} color="white" name={piece.name} effects={piece.effects} />
+        <PieceIcon color="white" name={piece.name} effects={piece.effects} />
       {/if}
     </div>
   {/each}
